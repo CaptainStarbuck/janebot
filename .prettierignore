@@ -1,0 +1,2 @@
+# this file is required for ignores because the feature isn't supported in prettier.config.cjs yet.
+.local/*prompt*.md

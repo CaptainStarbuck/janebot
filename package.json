@@ -1,0 +1,73 @@
+{
+    "name": "janebot",
+    "displayName": "JaneBot",
+    "description": "Codex helper CLI with the 'janebot' command",
+    "version": "1.0.0",
+    "author": "@CaptainStarbuck (https://discord.gg/openai #codex-discussions)",
+    "license": "MIT",
+    "homepage": "https://github.com/CaptainStarbuck/janebot",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/CaptainStarbuck/janebot.git"
+    },
+    "bugs": {
+        "url": "https://github.com/CaptainStarbuck/janebot/issues"
+    },
+    "keywords": [
+        "codex",
+        "cli",
+        "janebot",
+        "scripts",
+        "automation",
+        "developer-tools"
+    ],
+    "private": true,
+    "type": "module",
+    "bin": {
+        "janebot": "./dist/index.js"
+    },
+    "scripts": {
+        "run:install": "pnpm install",
+        "run:pack": "pnpm pack",
+        "run:pack:ci": "pnpm run clean && pnpm run install:nobuild && pnpm pack",
+        "run:pack:update": "pnpm up --latest && pnpm run clean && pnpm run install:nobuild && pnpm pack",
+        "run:install:fresh": "pnpm run nuke && pnpm run install:nobuild:unlocked",
+        "run:pack:fresh": "pnpm run nuke && pnpm run install:nobuild:unlocked && pnpm pack",
+        "preinstall": "echo PreInstall",
+        "install": "echo Installing Packages",
+        "postinstall": "echo PostInstall",
+        "prepare": "node -e \"const {execSync}=require('child_process'); if(process.env.SKIP_PREPARE_BUILD!=='1'){ execSync('pnpm run build',{stdio:'inherit'}) }\"",
+        "prepack": "echo PrePacking",
+        "pack": "echo Packing",
+        "postpack": "echo PostPack",
+        "clean": "node -e \"const fs=require('fs');['dist','node_modules'].forEach(d=>fs.existsSync(d)&&fs.rmSync(d,{recursive:true,force:true})); fs.mkdirSync('node_modules',{recursive:true});\"",
+        "install:nobuild": "node -e \"const {execSync}=require('child_process'); const env={...process.env,SKIP_PREPARE_BUILD:'1'}; execSync('pnpm install --frozen-lockfile', {stdio:'inherit', env});\"",
+        "install:nobuild:unlocked": "node -e \"const {execSync}=require('child_process'); const env={...process.env,SKIP_PREPARE_BUILD:'1'}; execSync('pnpm install --no-frozen-lockfile', {stdio:'inherit', env});\"",
+        "nuke": "node -e \"const fs = require('fs'); ['dist','node_modules'].forEach(dir => { if (fs.existsSync(dir)) fs.rmSync(dir, { recursive: true, force: true }); }); fs.mkdirSync('node_modules', { recursive: true }); ['pnpm-lock.yaml', 'package-lock.json'].forEach(f => { try { fs.unlinkSync(f); } catch {} });\"",
+        "build": "echo Building && pnpm run local:build && chmod +x dist/index.js",
+        "local:build": "tsc -p tsconfig.json",
+        "lint": "pnpm exec eslint",
+        "format:src": "pnpm exec prettier --config prettier.config.js --write \"src/**/*.{cjs,mjs,js,ts}\"",
+        "format:docs": "pnpm exec prettier --config prettier.config.js --write \"./*.md\" --write \"docs/**/*.md\"",
+        "link": "npm link"
+    },
+    "dependencies": {
+        "dotenv": "^17.4.2"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@eslint/json": "^1.2.0",
+        "@types/node": "^25.6.0",
+        "eslint": "^10.2.1",
+        "eslint-import-resolver-typescript": "^4.4.4",
+        "eslint-plugin-import": "^2.32.0",
+        "eslint-plugin-jsonc": "^3.1.2",
+        "fast-glob": "^3.3.3",
+        "globals": "^17.5.0",
+        "prettier": "^3.8.3",
+        "tsx": "^4.21.0",
+        "typescript": "^6.0.3",
+        "typescript-eslint": "^8.59.1"
+    },
+    "packageManager": "pnpm@10.33.2"
+}
